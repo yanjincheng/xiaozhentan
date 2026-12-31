@@ -46,12 +46,18 @@ h1{margin:0 0 6px;text-align:center;font-size:25px;color:#0284c7}
 .pill-btn.rank-btn.selected{border-color:#10b981;background:#d1fae5;color:#065f46}
 .pill-btn.rank-btn.selected span{color:#065f46;font-weight:bold}
 .custom-target-bar{margin-top:10px;background:#f0fdf4;border:2px solid #bbf7d0;border-radius:14px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.custom-target-bar.amber-bar{background:#fffbeb;border-color:#fde68a}
 .target-label{font-size:14px;font-weight:bold;color:#065f46;white-space:nowrap}
+.amber-bar .target-label{color:#92400e}
 .target-controls{display:flex;align-items:center;gap:10px;flex:1;min-width:220px}
 .target-slider{flex:1;accent-color:#10b981;height:8px;cursor:pointer}
+.amber-bar .target-slider{accent-color:#f59e0b}
 .step-btn{width:34px;height:34px;border-radius:10px;border:2px solid #10b981;background:#fff;color:#065f46;font-size:18px;font-weight:bold;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.target-num-badge{background:#10b981;color:#fff;font-weight:bold;font-size:15px;padding:4px 12px;border-radius:10px;min-width:68px;text-align:center}
-.primary-btn{width:100%;margin-top:16px;padding:15px;font-size:21px;font-weight:bold;color:#fff;background:linear-gradient(90deg,#0284c7,#2563eb);border:none;border-radius:16px;cursor:pointer;box-shadow:0 6px 16px rgba(37,99,235,.3)}
+.amber-bar .step-btn{border-color:#f59e0b;color:#92400e}
+.target-num-badge{background:#10b981;color:#fff;font-weight:bold;font-size:15px;padding:4px 12px;border-radius:10px;min-width:82px;text-align:center}
+.amber-bar .target-num-badge{background:#f59e0b}
+.total-preview{margin-top:12px;background:#eff6ff;border:2px solid #bfdbfe;color:#1e40af;border-radius:12px;padding:8px 14px;text-align:center;font-size:14px;font-weight:bold}
+.primary-btn{width:100%;margin-top:12px;padding:15px;font-size:21px;font-weight:bold;color:#fff;background:linear-gradient(90deg,#0284c7,#2563eb);border:none;border-radius:16px;cursor:pointer;box-shadow:0 6px 16px rgba(37,99,235,.3)}
 .hud{display:flex;justify-content:space-between;align-items:center;background:#f1f5f9;padding:10px 14px;border-radius:14px;margin-bottom:12px;font-size:15px;font-weight:bold;flex-wrap:wrap;gap:8px}
 .small-btn{background:#e2e8f0;border:none;padding:6px 11px;border-radius:10px;font-size:13px;font-weight:bold;cursor:pointer}
 .track-wrapper{position:relative;height:106px;background:linear-gradient(180deg,#bae6fd 0%,#bae6fd 58%,#64748b 58%,#475569 100%);border-radius:18px;overflow:hidden;border:3px solid #334155;margin-bottom:14px}
@@ -123,7 +129,7 @@ h1{margin:0 0 6px;text-align:center;font-size:25px;color:#0284c7}
       </div>
       <div class="custom-list" id="customList"></div>
     </div>
-    <div class="section-title">2. 选择小神探段位（或自由调节平均答题数）</div>
+    <div class="section-title">2. 选择小神探段位（追上所需平均答题数）</div>
     <div class="speed-row" id="rankRow">
       <div class="pill-btn rank-btn" data-target="5" data-name="瘸腿难度">🩼 瘸腿难度<span>约 5 题追上</span></div>
       <div class="pill-btn rank-btn selected" data-target="10" data-name="走路难度">🚶 走路难度<span>约 10 题追上</span></div>
@@ -132,27 +138,37 @@ h1{margin:0 0 6px;text-align:center;font-size:25px;color:#0284c7}
       <div class="pill-btn rank-btn" data-target="30" data-name="火箭难度">🚀 火箭难度<span>约 30 题追上</span></div>
     </div>
     <div class="custom-target-bar">
-      <span class="target-label">🎚️ 自定义平均答题数：</span>
+      <span class="target-label">🎚️ 自定义平均答题数（3~120题）：</span>
       <div class="target-controls">
         <button type="button" class="step-btn" id="minusTargetBtn">－</button>
-        <input type="range" id="targetSlider" class="target-slider" min="3" max="50" value="10" />
+        <input type="range" id="targetSlider" class="target-slider" min="3" max="120" value="10" />
         <button type="button" class="step-btn" id="plusTargetBtn">＋</button>
         <span class="target-num-badge" id="targetDisplay">10 题</span>
       </div>
     </div>
-    <div class="section-title">3. 设置逃跑时间</div>
+    <div class="section-title">3. 设置平均每题逃跑时间</div>
     <div class="speed-row" id="timeRow">
-      <div class="pill-btn" data-sec="30">⏱️ 30秒<span>极速冲刺</span></div>
-      <div class="pill-btn" data-sec="60">⚡ 60秒<span>敏捷挑战</span></div>
-      <div class="pill-btn" data-sec="90">⏰ 90秒<span>标准节奏</span></div>
-      <div class="pill-btn selected" data-sec="120">🐢 120秒<span>从容思考</span></div>
-      <div class="pill-btn" data-sec="180">🐌 180秒<span>超长陪伴</span></div>
+      <div class="pill-btn selected" data-sec="30">🚀 30秒/题<span>标准思考</span></div>
+      <div class="pill-btn" data-sec="60">⚡ 60秒/题<span>从容审题</span></div>
+      <div class="pill-btn" data-sec="100">⏱️ 100秒/题<span>深度思考</span></div>
+      <div class="pill-btn" data-sec="120">🐢 120秒/题<span>悠闲挑战</span></div>
+      <div class="pill-btn" data-sec="180">🐌 180秒/题<span>超长陪伴</span></div>
     </div>
+    <div class="custom-target-bar amber-bar">
+      <span class="target-label">⏱️ 自定义每题时间（5~300秒）：</span>
+      <div class="target-controls">
+        <button type="button" class="step-btn" id="minusSecBtn">－</button>
+        <input type="range" id="secSlider" class="target-slider" min="5" max="300" step="5" value="30" />
+        <button type="button" class="step-btn" id="plusSecBtn">＋</button>
+        <span class="target-num-badge" id="secDisplay">30 秒/题</span>
+      </div>
+    </div>
+    <div class="total-preview" id="totalTimePreview">⏳ 本局总逃跑时间：10 题 × 30 秒/题 = 300 秒（约 5分）</div>
     <button type="button" class="primary-btn" id="startBtn">🚨 鸣笛出发抓小偷！</button>
   </div>
   <div id="gamePanel" class="panel">
     <div class="hud">
-      <div>⏳ 剩余：<span id="timeLeft">120</span> 秒</div>
+      <div>⏳ 剩余：<span id="timeLeft">300</span> 秒</div>
       <div>✅ 已答对：<span id="correctCount">0</span> 题</div>
       <div>
         <button type="button" class="small-btn" id="soundToggleBtn">🔊 音效：开</button>
@@ -211,7 +227,7 @@ h1{margin:0 0 6px;text-align:center;font-size:25px;color:#0284c7}
   function playWin(){var c=getCtx();if(!c)return;var t=c.currentTime;[523,659,784,1046].forEach(function(n,i){tone(n,t+i*.12,.28,"triangle",.22);});}
   function playLose(){var c=getCtx();if(!c)return;var t=c.currentTime;[440,392,349,293].forEach(function(n,i){tone(n,t+i*.16,.3,"triangle",.18);});}
 
-  var WEAK_KEY="detective_weak_v6",weakBank=[];
+  var WEAK_KEY="detective_weak_v8",weakBank=[];
   try{var wd=JSON.parse(localStorage.getItem(WEAK_KEY)||"[]");if(Array.isArray(wd))weakBank=wd;}catch(e){}
   function saveWeak(){
     try{localStorage.setItem(WEAK_KEY,JSON.stringify(weakBank));}catch(e){}
@@ -365,7 +381,7 @@ h1{margin:0 0 6px;text-align:center;font-size:25px;color:#0284c7}
     return{tag:"🔤 语文拼音",q:"词语【"+e.w+"】的正确拼音是？",speakQ:"词语，"+e.w+"，的正确拼音是哪一个？",a:e.p,opts:[e.p].concat(e.d)};
   }
 
-  var CUSTOM_KEY="detective_custom_v6";
+  var CUSTOM_KEY="detective_custom_v8";
   var demos=[
     {q:"一个星期有几天？",a:"7天",opts:["7天","5天","6天","8天"]},
     {q:"一年有几个季节？",a:"4个",opts:["4个","2个","3个","12个"]},
@@ -410,17 +426,27 @@ h1{margin:0 0 6px;text-align:center;font-size:25px;color:#0284c7}
     return{tag:"✏️ 自定义题",q:item.q,a:item.a,opts:item.opts};
   }
 
-  var mode="math_calc",TARGET_KEY="detective_target_q_v6",targetQ=10;
-  try{var st=parseInt(localStorage.getItem(TARGET_KEY),10);if(st>=3&&st<=50)targetQ=st;}catch(e){}
-  var rankName="走路难度",totalSec=120,remSec=120;
+  var mode="math_calc",TARGET_KEY="detective_target_q_v8",SEC_KEY="detective_sec_per_q_v8";
+  var targetQ=10,secPerQ=30;
+  try{
+    var st=parseInt(localStorage.getItem(TARGET_KEY),10);if(st>=3&&st<=120)targetQ=st;
+    var ss=parseInt(localStorage.getItem(SEC_KEY),10);if(ss>=5&&ss<=300)secPerQ=ss;
+  }catch(e){}
+  var rankName="走路难度",totalSec=300,remSec=300;
   var pPos=10,tPos=45,tSpd=0.4,stepGain=8.5,wrongSlip=2.5;
   var okCnt=0,badCnt=0,mistakes=[],curQ=null,isRev=false,timer=null,locked=false;
 
   function getRankTitle(n){
     if(n<=6)return"瘸腿难度";if(n<=12)return"走路难度";if(n<=17)return"小跑难度";if(n<=24)return"飞毛腿难度";return"火箭难度";
   }
+  function updateTotalPreview(){
+    totalSec=targetQ*secPerQ;
+    var mins=Math.floor(totalSec/60),secs=totalSec%60;
+    var timeStr=mins>0?(mins+"分"+(secs>0?secs+"秒":"")):(totalSec+"秒");
+    document.getElementById("totalTimePreview").textContent="⏳ 本局总逃跑时间："+targetQ+" 题 × "+secPerQ+" 秒/题 = "+totalSec+" 秒（约 "+timeStr+"）";
+  }
   function syncTarget(val){
-    var n=Math.max(3,Math.min(50,parseInt(val,10)||10));targetQ=n;
+    var n=Math.max(3,Math.min(120,parseInt(val,10)||10));targetQ=n;
     try{localStorage.setItem(TARGET_KEY,String(n));}catch(e){}
     document.getElementById("targetSlider").value=n;
     document.getElementById("targetDisplay").textContent=n+" 题";
@@ -429,8 +455,20 @@ h1{margin:0 0 6px;text-align:center;font-size:25px;color:#0284c7}
       var m=parseInt(b.dataset.target,10)===n;b.classList.toggle("selected",m);if(m)hit=b;
     });
     rankName=hit?hit.dataset.name:("自定义 · "+getRankTitle(n));
+    updateTotalPreview();
+  }
+  function syncSecPerQ(val){
+    var s=Math.max(5,Math.min(300,parseInt(val,10)||30));secPerQ=s;
+    try{localStorage.setItem(SEC_KEY,String(s));}catch(e){}
+    document.getElementById("secSlider").value=s;
+    document.getElementById("secDisplay").textContent=s+" 秒/题";
+    document.querySelectorAll("#timeRow .pill-btn").forEach(function(b){
+      b.classList.toggle("selected",parseInt(b.dataset.sec,10)===s);
+    });
+    updateTotalPreview();
   }
   syncTarget(targetQ);
+  syncSecPerQ(secPerQ);
 
   document.querySelectorAll("#subjectGrid .mode-card").forEach(function(c){
     c.addEventListener("click",function(){
@@ -445,12 +483,14 @@ h1{margin:0 0 6px;text-align:center;font-size:25px;color:#0284c7}
   document.getElementById("targetSlider").addEventListener("input",function(e){syncTarget(e.target.value);});
   document.getElementById("minusTargetBtn").addEventListener("click",function(){syncTarget(targetQ-1);});
   document.getElementById("plusTargetBtn").addEventListener("click",function(){syncTarget(targetQ+1);});
+
   document.querySelectorAll("#timeRow .pill-btn").forEach(function(b){
-    b.addEventListener("click",function(){
-      document.querySelectorAll("#timeRow .pill-btn").forEach(function(x){x.classList.remove("selected");});
-      b.classList.add("selected");totalSec=parseInt(b.dataset.sec,10);
-    });
+    b.addEventListener("click",function(){syncSecPerQ(parseInt(b.dataset.sec,10));});
   });
+  document.getElementById("secSlider").addEventListener("input",function(e){syncSecPerQ(e.target.value);});
+  document.getElementById("minusSecBtn").addEventListener("click",function(){syncSecPerQ(secPerQ-5);});
+  document.getElementById("plusSecBtn").addEventListener("click",function(){syncSecPerQ(secPerQ+5);});
+
   document.getElementById("soundToggleBtn").addEventListener("click",function(e){
     soundEnabled=!soundEnabled;e.target.textContent=soundEnabled?"🔊 音效：开":"🔇 音效：关";
   });
@@ -523,7 +563,7 @@ h1{margin:0 0 6px;text-align:center;font-size:25px;color:#0284c7}
     document.getElementById("resultEmoji").textContent=win?"🏆":"💨";
     tEl.textContent=win?("太棒了！攻克【"+rankName+"】！"):"哎呀！小偷钻进树林跑掉啦~";
     document.getElementById("resultSub").textContent=win?"小神探反应真快，完美破案！":"时间到啦，别灰心，再快一点点就能追上他！";
-    document.getElementById("resultStats").innerHTML="挑战目标：<b>"+rankName+"（约"+targetQ+"题）</b> | 用时：<b>"+used+"</b> 秒 | 答对：<b>"+okCnt+"</b> 题 | 答错：<b>"+badCnt+"</b> 题";
+    document.getElementById("resultStats").innerHTML="挑战目标：<b>"+rankName+"（"+targetQ+"题×"+secPerQ+"秒）</b> | 实际用时：<b>"+used+"</b> 秒 | 答对：<b>"+okCnt+"</b> 题 | 答错：<b>"+badCnt+"</b> 题";
     var mSec=document.getElementById("mistakeSection");
     if(mistakes.length===0){
       mSec.innerHTML=win?'<div style="color:#15803d;font-weight:bold;font-size:16px;">🌟 全对通关，一道题都没错！</div>':'<div style="color:#0284c7;font-weight:bold;font-size:15px;">👍 做过的题全对哦，下次加快手速！</div>';
@@ -539,10 +579,11 @@ h1{margin:0 0 6px;text-align:center;font-size:25px;color:#0284c7}
 
   document.getElementById("startBtn").addEventListener("click",function(){
     if(mode==="custom"&&customPool.length===0){alert("自定义题库还是空的哦，请先添加题目！");return;}
+    totalSec=targetQ*secPerQ;
     playSiren();remSec=totalSec;okCnt=0;badCnt=0;mistakes=[];pPos=10;tPos=45;
     var thiefEnd=93;tSpd=(thiefEnd-tPos)/totalSec;
     stepGain=((thiefEnd-pPos)-2.5)/targetQ;wrongSlip=Math.max(0.8,stepGain*0.35);
-    document.getElementById("hudRankTag").textContent="🚨 "+rankName+"（约"+targetQ+"题追上）";
+    document.getElementById("hudRankTag").textContent="🚨 "+rankName+"（约"+targetQ+"题 · "+secPerQ+"秒/题）";
     document.getElementById("timeLeft").textContent=remSec;
     document.getElementById("correctCount").textContent="0";
     updatePos();showPanel("gamePanel");nextQ();clearInterval(timer);
@@ -564,7 +605,7 @@ h1{margin:0 0 6px;text-align:center;font-size:25px;color:#0284c7}
   document.getElementById("quitBtn").addEventListener("click",function(){clearInterval(timer);if(window.speechSynthesis)window.speechSynthesis.cancel();showPanel("setupPanel");});
 
   var tip=document.getElementById("statusTip");
-  tip.textContent="✅ 游戏引擎已就绪 · 选好科目、段位与时间即可出发";
+  tip.textContent="✅ 游戏引擎已就绪 · 选好题数（3~120题）与每题时间即可出发";
   tip.style.color="#15803d";tip.style.fontWeight="bold";
 })();
 </script>
